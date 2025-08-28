@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPod nano (2025) - Apple</title>
+    <!-- Tailwind CSS CDN for modern, clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .color-swatch {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: 2px solid transparent;
+        }
+        .color-swatch.selected {
+            box-shadow: 0 0 0 4px #0071e3;
+        }
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+        .glass-bg {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .buy-button {
+            transition: all 0.2s ease-in-out;
+        }
+        .buy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center p-6 lg:p-12 gap-12 lg:gap-24">
+
+        <!-- Product Image Section -->
+        <div class="flex-shrink-0 w-full lg:w-1/2 flex items-center justify-center">
+            <!-- Placeholder image for the iPod nano -->
+            <img id="product-image"
+                 src="https://placehold.co/400x720/1a1a1a/cccccc?text=iPod+nano"
+                 alt="A futuristic iPod nano 7 (2025 model) with a large touch screen."
+                 class="w-full max-w-sm lg:max-w-md rounded-3xl shadow-2xl transition-all duration-500 ease-in-out">
+        </div>
+
+        <!-- Options and Pricing Section -->
+        <div class="w-full lg:w-1/2 space-y-8">
+            <h1 class="text-4xl lg:text-6xl font-bold tracking-tight">iPod nano</h1>
+            <h2 class="text-2xl lg:text-3xl font-semibold text-gray-400">The beat goes on.</h2>
+
+            <!-- Price Display -->
+            <div class="flex items-end gap-2">
+                <span class="text-4xl lg:text-5xl font-bold tracking-tighter" id="current-price">$199</span>
+                <span class="text-lg text-gray-400 font-medium tracking-tight">from</span>
+            </div>
+
+            <!-- Color Options -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-medium">Color</h3>
+                <div class="flex flex-wrap gap-4">
+                    <div class="color-swatch bg-fuchsia-600 selected" data-color="#a21a8f" data-image-text="Fuchsia" data-price="0"></div>
+                    <div class="color-swatch bg-emerald-500" data-color="#14a04d" data-image-text="Green" data-price="0"></div>
+                    <div class="color-swatch bg-blue-600" data-color="#1e40af" data-image-text="Blue" data-price="0"></div>
+                    <div class="color-swatch bg-amber-400" data-color="#fbbf24" data-image-text="Yellow" data-price="0"></div>
+                    <div class="color-swatch bg-red-600" data-color="#dc2626" data-image-text="Red" data-price="0"></div>
+                    <div class="color-swatch bg-gray-500" data-color="#6b7280" data-image-text="Space Gray" data-price="0"></div>
+                </div>
+            </div>
+
+            <!-- Storage Options -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-medium">Storage</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <label class="p-4 border border-gray-700 rounded-xl cursor-pointer hover:border-blue-500 transition-colors duration-200">
+                        <input type="radio" name="storage" value="32" class="sr-only" checked>
+                        <span class="block font-medium">32GB</span>
+                        <span class="block text-sm text-gray-400">From $199</span>
+                    </label>
+                    <label class="p-4 border border-gray-700 rounded-xl cursor-pointer hover:border-blue-500 transition-colors duration-200">
+                        <input type="radio" name="storage" value="64" class="sr-only">
+                        <span class="block font-medium">64GB</span>
+                        <span class="block text-sm text-gray-400">From $249</span>
+                    </label>
+                    <label class="p-4 border border-gray-700 rounded-xl cursor-pointer hover:border-blue-500 transition-colors duration-200">
+                        <input type="radio" name="storage" value="128" class="sr-only">
+                        <span class="block font-medium">128GB</span>
+                        <span class="block text-sm text-gray-400">From $299</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Engraving Option -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-medium">Add Free Engraving</h3>
+                <input type="text" id="engraving-input" maxlength="20" placeholder="Your name or favorite artist's lyrics"
+                       class="w-full p-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                <p id="engraving-preview" class="text-gray-500 text-sm mt-2">Engraving will appear here.</p>
+            </div>
+
+            <!-- Buy Button -->
+            <button id="buy-button" class="buy-button w-full px-8 py-4 mt-6 bg-blue-600 text-white font-semibold rounded-2xl shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                Buy Now
+            </button>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal (initially hidden) -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-gray-800 glass-bg rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border border-gray-700 space-y-6">
+            <h3 class="text-2xl font-bold text-green-400">Order Placed!</h3>
+            <p class="text-lg">Your futuristic iPod nano is on its way. Thanks for your purchase!</p>
+            <p id="order-summary" class="text-gray-400 text-sm"></p>
+            <button id="close-modal-button" class="w-full px-6 py-3 bg-blue-600 rounded-xl font-medium hover:bg-blue-700 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Get references to all interactive elements
+        const priceDisplay = document.getElementById('current-price');
+        const colorSwatches = document.querySelectorAll('.color-swatch');
+        const storageOptions = document.querySelectorAll('input[name="storage"]');
+        const engravingInput = document.getElementById('engraving-input');
+        const engravingPreview = document.getElementById('engraving-preview');
+        const buyButton = document.getElementById('buy-button');
+        const productImage = document.getElementById('product-image');
+        const modal = document.getElementById('confirmation-modal');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const orderSummary = document.getElementById('order-summary');
+
+        // Initial prices for each storage option
+        const prices = {
+            '32': 199,
+            '64': 249,
+            '128': 299
+        };
+
+        // Function to update the displayed price based on selected storage
+        function updatePrice() {
+            const selectedStorage = document.querySelector('input[name="storage"]:checked').value;
+            const newPrice = prices[selectedStorage];
+            priceDisplay.textContent = `$${newPrice}`;
+        }
+
+        // Function to update the product image based on selected color
+        function updateImage(color, text) {
+            const placeholderUrl = `https://placehold.co/400x720/${color.substring(1)}/ffffff?text=iPod+nano`;
+            productImage.src = placeholderUrl;
+        }
+
+        // Add event listeners for color selection
+        colorSwatches.forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                // Remove 'selected' class from all swatches
+                colorSwatches.forEach(s => s.classList.remove('selected'));
+                // Add 'selected' class to the clicked swatch
+                swatch.classList.add('selected');
+                
+                // Get color and text from data attributes
+                const color = swatch.getAttribute('data-color').substring(1);
+                const text = swatch.getAttribute('data-image-text');
+                updateImage(color, text);
+            });
+        });
+
+        // Add event listeners for storage options to update the price
+        storageOptions.forEach(option => {
+            option.addEventListener('change', updatePrice);
+            // Highlight the selected radio button label
+            const label = option.closest('label');
+            option.addEventListener('change', () => {
+                storageOptions.forEach(o => o.closest('label').classList.remove('border-blue-500'));
+                label.classList.add('border-blue-500');
+            });
+            // Initial highlight for the default selected option
+            if (option.checked) {
+                label.classList.add('border-blue-500');
+            }
+        });
+
+        // Update engraving preview as the user types
+        engravingInput.addEventListener('input', () => {
+            engravingPreview.textContent = engravingInput.value || 'Engraving will appear here.';
+        });
+
+        // Handle the "Buy Now" button click
+        buyButton.addEventListener('click', () => {
+            const selectedColorElement = document.querySelector('.color-swatch.selected');
+            const colorText = selectedColorElement ? selectedColorElement.getAttribute('data-image-text') : 'Unspecified';
+            const selectedStorage = document.querySelector('input[name="storage"]:checked').value;
+            const engravingText = engravingInput.value || 'None';
+            const finalPrice = priceDisplay.textContent;
+
+            // Update the modal with the final order summary
+            orderSummary.innerHTML = `
+                <div class="space-y-2 mt-4 text-left">
+                    <p><strong>Color:</strong> ${colorText}</p>
+                    <p><strong>Storage:</strong> ${selectedStorage}GB</p>
+                    <p><strong>Engraving:</strong> ${engravingText}</p>
+                    <p><strong>Total:</strong> ${finalPrice}</p>
+                </div>
+            `;
+
+            // Show the modal
+            modal.classList.remove('hidden');
+        });
+
+        // Close the modal when the button is clicked
+        closeModalButton.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        // Initial setup on page load
+        updatePrice();
+        const initialColor = document.querySelector('.color-swatch.selected');
+        if (initialColor) {
+            updateImage(initialColor.getAttribute('data-color').substring(1), initialColor.getAttribute('data-image-text'));
+        }
+
+    </script>
+</body>
+</html>
+
+
